@@ -1,6 +1,6 @@
 //! An alternative to the standard libraries' [`VecDeque`] which is indexed with a custom type instead of [`usize`].
 //!
-//! This is useful to catch errors like using the wrong variable to index the vector.
+//! This is useful to catch errors like using the wrong variable to index the `VecDeque`.
 
 #![warn(missing_docs)]
 
@@ -213,7 +213,7 @@ impl<Index, Value> TaggedVecDeque<Index, Value> {
     /// Returns an iterator over references to the entries of the `TaggedVecDeque`.
     ///
     /// The `range` specifies which subset of the entries to iterate over.
-    /// Iterating over a partial range with this argument is more efficient than iterating over the whole vector and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
+    /// Iterating over a partial range with this argument is more efficient than iterating over the whole `VecDeque` and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
     pub fn iter(
         &self,
         range: impl RangeBounds<Index>,
@@ -245,7 +245,7 @@ impl<Index, Value> TaggedVecDeque<Index, Value> {
     /// Returns an iterator over mutable references to the entries of the `TaggedVecDeque`.
     ///
     /// The `range` specifies which subset of the entries to iterate over.
-    /// Iterating over a partial range with this argument is more efficient than iterating over the whole vector and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
+    /// Iterating over a partial range with this argument is more efficient than iterating over the whole `VecDeque` and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
     pub fn iter_mut(
         &mut self,
         range: impl RangeBounds<Index>,
@@ -287,7 +287,7 @@ impl<Index, Value> TaggedVecDeque<Index, Value> {
     /// Returns an iterator over the indices of the `TaggedVecDeque`.
     ///
     /// The `range` specifies which subset of the entries to iterate over.
-    /// Iterating over a partial range with this argument is more efficient than iterating over the whole vector and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
+    /// Iterating over a partial range with this argument is more efficient than iterating over the whole `VecDeque` and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
     pub fn iter_indices(&self, range: impl RangeBounds<Index>) -> IndexIterator<Index>
     where
         Index: From<usize> + Copy,
@@ -311,7 +311,7 @@ impl<Index, Value> TaggedVecDeque<Index, Value> {
     /// Consumes the `TaggedVecDeque`, returning an iterator over the entries.
     ///
     /// The `range` specifies which subset of the entries to iterate over.
-    /// Iterating over a partial range with this argument is more efficient than iterating over the whole vector and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
+    /// Iterating over a partial range with this argument is more efficient than iterating over the whole `VecDeque` and skipping the unwanted entries, because the returned iterator does not support the skip optimisation.
     pub fn into_iter(
         self,
         range: impl RangeBounds<Index>,
